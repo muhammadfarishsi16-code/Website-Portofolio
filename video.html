@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #e5e7eb;
+    }
+
+    /* page */
+    .video-page {
+      padding: 90px 8%;
+    }
+
+    /* header */
+    .video-header {
+      text-align: center;
+      max-width: 720px;
+      margin: auto;
+      margin-bottom: 60px;
+    }
+
+    .video-header h1 {
+      font-size: 2.6rem;
+    }
+
+    .video-header p {
+      opacity: 0.7;
+    }
+
+    /* grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    /* card */
+    .video-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 20px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: 0.6s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 30px 70px rgba(56, 189, 248, 0.25);
+    }
+
+    /* tag */
+    .video-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 0.7rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+    }
+
+    .video-tag.learning {
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+    }
+
+    .video-tag.experiment {
+      background: linear-gradient(135deg, #f97316, #fb923c);
+    }
+
+    /* video */
+    .video-thumb {
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .video-thumb video {
+      width: 100%;
+      display: block;
+    }
+
+    /* text */
+    .video-card h3 {
+      margin: 16px 0 6px;
+    }
+
+    .video-card p {
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+
+    /* reveal */
+    .video-page.inview .video-card {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .video-thumb.youtube {
+      position: relative;
+      padding-top: 56.25%; /* 16:9 */
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .video-thumb.youtube iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Navbar Kembali */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #0b0f1a;
+      color: white;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 14px 30px;
+      background: rgba(10, 10, 20, 0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      gap: 25px;
+      z-index: 999;
+      justify-content: center; /* 🔥 NENGAH */
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #aaa;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .nav-link.active {
+      color: #00eaff;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: #00eaff;
+      box-shadow: 0 0 10px #00eaff;
+    }
+
+    /* SECTION */
+    .section {
+      min-height: 100vh;
+      padding: 120px 40px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.6s ease;
+    }
+
+    .section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .video-header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+
+  <head>
+    <meta charset="UTF-8" />
+    <title>Video Showcase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="videos.css" />
+  </head>
+  <body>
+    <section class="video-page reveal">
+      <header class="video-header">
+        <h1>Video Showcase</h1>
+        <p>
+          Video-video yg menceritakan tentang perjalanan pembelajaran bahasa
+          arab saya.
+        </p>
+      </header>
+
+      <div class="video-grid">
+        <!-- CARD -->
+        <article class="video-card">
+          <div class="video-thumb"></div>
+          <iframe
+            style="width: 100%; height: 300px; border-radius: 20px"
+            src="https://www.youtube.com/embed/uqA64LR1YVQ?si=SUDEa-G-NmlN2GEs"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <h3>Video Tentang Kedua Orang Tua</h3>
+          <p>
+            di video inilah saya menceritakan tentang kedua orang tua ku dan
+            pekerjaan mereka masing-masing dengan berbahasa arab
+          </p>
+        </article>
+
+        <article class="video-card">
+          <div class="video-thumb"></div>
+          <iframe
+            style="width: 100%; height: 300px; border-radius: 20px"
+            src="https://www.youtube.com/embed/ib4QM2pSRo0?si=cFNUrReo8uppszrF"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <h3>Tentang Pensyarahan Hadits Dengan Berbahasa Arab</h3>
+          <p>
+            di video inilah saya menjelaskan sebuah hadits dari nabi SAW yang
+            sudah masyhur di tengah-tengah kaum muslimin dengan bahasa arab
+          </p>
+        </article>
+
+        <article class="video-card">
+          <div class="video-thumb"></div>
+          <iframe
+            style="width: 100%; height: 300px; border-radius: 20px"
+            height="315"
+            src="https://www.youtube.com/embed/ZalCbHZN09M?si=mZX0cEZGNxlsvzpm"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          >
+          </iframe>
+          <h3>
+            Menceritakan Tentang Kehidupan Sehari-hari Ku Di Pondok Dengan
+            Bahasa Arab
+          </h3>
+          <p>
+            di video inilah saya menjelaskan tentang kehidupan Sehari-hariku di
+            pondok hsi ini dengan bahasa arab
+          </p>
+        </article>
+
+        <article class="video-card">
+          <div class="video-thumb"></div>
+          <iframe
+            style="width: 100%; height: 300px; border-radius: 20px"
+            height="315"
+            src="https://www.youtube.com/embed/OviamEB4Tmc?si=HjMsMTwRVm-TjFbW"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <h3>
+            Latihanku Membaca Arab Gundul Bersama Ustadz Jalaluddin
+            Hafizhahullahu Ta'ala
+          </h3>
+          <p>
+            Alhamdulillah saya telah belajar berbahasa arab dan bisa membaca
+            kitab arab gundul seperti di video di atas
+          </p>
+        </article>
+      </div>
+    </section>
+    <br /><br /><br />
+    <a href="index.html" class="nav-link active" style="color: #00eaff"
+      >Home 🏠</a
+    >
+    <br /><br /><br />
+    <script src="script.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        /* =========================================
+     1. AUTO PLAY VIDEO ON HOVER
+  ========================================= */
+        document.querySelectorAll(".video-thumb video").forEach((video) => {
+          video.addEventListener("mouseenter", () => {
+            video.play();
+          });
+
+          video.addEventListener("mouseleave", () => {
+            video.pause();
+            video.currentTime = 0;
+          });
+        });
+
+        /* =========================================
+     2. SECTION SCROLL ANIMATION + NAV ACTIVE
+  ========================================= */
+        const sections = document.querySelectorAll(".section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        if (sections.length && navLinks.length) {
+          const sectionObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.add("show");
+
+                const id = entry.target.getAttribute("id");
+                navLinks.forEach((link) => {
+                  link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === `#${id}`
+                  );
+                });
+              });
+            },
+            { threshold: 0.5 }
+          );
+
+          sections.forEach((section) => sectionObserver.observe(section));
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    /* ===== SECTION ===== */
+    .design-section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin: 10px 0 50px;
+    }
+
+    /* ===== GRID ===== */
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    /* ===== CARD ===== */
+    .design-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .design-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    /* HOVER ZOOM */
+    .design-card:hover img {
+      transform: scale(1.1);
+    }
+
+    /* OVERLAY */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: 0.4s ease;
+    }
+
+    .design-card:hover .overlay {
+      opacity: 1;
+    }
+
+    .overlay h3 {
+      font-size: 1.2rem;
+    }
+
+    .overlay p {
+      font-size: 0.9rem;
+      color: #38bdf8;
+    }
+  </style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Projects</title>
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <section class="design-section">
+      <h2 class="section-title">My Design Projects</h2>
+      <p class="section-subtitle">Selected visual & graphic design works</p>
+
+      <div class="design-grid">
+        <!-- CARD -->
+        <div class="design-card">
+          <img src="img/kitab.png" alt="Design Project" />
+          <div class="overlay">
+            <h3>Poster kitab Qaidah As-samiriyyah</h3>
+            <p>Tugas yang Dikasih Dari Pondok Kepada Saya</p>
+          </div>
+        </div>
+
+        <div class="design-card">
+          <img src="img/Kata2.jpg" alt="Design Project" />
+          <div class="overlay">
+            <h3>Kata-kata Yang Sudah Saya Desain Dengan Bagus</h3>
+            <p>Saya Bikin Sendiri Dengan Kegabutan Saya 😂</p>
+          </div>
+        </div>
+
+        <div class="design-card">
+          <img src="img/poster jaga lingkungan.jpg" alt="Design Project" />
+          <div class="overlay">
+            <h3>poster jaga lingkungan</h3>
+            <p>
+              disini saya bikin poster jaga lingkungan karena saya mendapati
+              banyak sekali sampah-sampah masyarakat Indonesia yg tidak dibuang
+              pada tempatnya
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <a href="index.html" class="nav-link active" style="color: #00eaff"
+      >Home 🏠</a
+    >
+    <br /><br /><br />
+  </body>
+</html>
