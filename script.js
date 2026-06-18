@@ -44,42 +44,43 @@ document.addEventListener("DOMContentLoaded", () => {
      - Count up %
      - Scroll trigger
   ===================================================== */
-  const skillCards = document.querySelectorAll(".skill-card");
+  const animateBars = () => {
+    const items = document.querySelectorAll(".learning-item");
 
-  if (skillCards.length) {
-    const skillObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
+          const item = entry.target;
+          const fill = item.querySelector(".learning-fill");
+          const text = item.querySelector(".learning-percent");
+          const target = Number(item.dataset.percent);
 
-          const card = entry.target;
-          const target = Number(card.dataset.percent);
-          const fill = card.querySelector(".bar-fill");
-          const text = card.querySelector(".percent");
-
-          if (!fill || !text) return;
-
-          card.classList.add("show");
-          fill.style.width = target + "%";
-
-          let value = 0;
-          const counter = setInterval(() => {
-            if (value >= target) {
-              clearInterval(counter);
-            } else {
-              value++;
-              text.textContent = value + "%";
-            }
-          }, 15);
-
-          skillObserver.unobserve(card);
+          if (entry.isIntersecting) {
+            fill.style.width = target + "%";
+            let count = 0;
+            const interval = setInterval(() => {
+              if (count >= target) {
+                clearInterval(interval);
+              } else {
+                count++;
+                if (text) text.textContent = count + "%";
+              }
+            }, 15);
+          } else {
+            // Reset jika ingin animasi berulang saat di-scroll lagi
+            fill.style.width = "0%";
+            if (text) text.textContent = "0%";
+          }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.3 }
     );
 
-    skillCards.forEach((card) => skillObserver.observe(card));
-  }
+    items.forEach((item) => observer.observe(item));
+  };
+
+  // Jalankan fungsi
+  animateBars();
 
   /* =====================================================
      4. MY LEARNING SECTION (FIXED & UPGRADED)
@@ -93,32 +94,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const learningObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
           const item = entry.target;
-          const target = Number(item.dataset.percent);
           const fill = item.querySelector(".learning-fill");
           const text = item.querySelector(".learning-percent");
+          const target = Number(item.dataset.percent);
 
-          if (!fill || !text) return;
+          if (entry.isIntersecting) {
+            // JIKA TERLIHAT: Jalankan Animasi
+            item.classList.add("show");
+            fill.style.width = target + "%";
 
-          item.classList.add("show");
-          fill.style.width = target + "%";
-
-          let count = 0;
-          const interval = setInterval(() => {
-            if (count >= target) {
-              clearInterval(interval);
-            } else {
-              count++;
-              text.textContent = count + "%";
-            }
-          }, 20);
-
-          learningObserver.unobserve(item);
+            let count = 0;
+            const interval = setInterval(() => {
+              if (count >= target) {
+                clearInterval(interval);
+              } else {
+                count++;
+                text.textContent = count + "%";
+              }
+            }, 20);
+          } else {
+            // JIKA TIDAK TERLIHAT: Reset jadi 0 lagi
+            fill.style.width = "0%";
+            text.textContent = "0%";
+            item.classList.remove("show");
+          }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.2 } // Lebih sensitif biar cepat muncul
     );
 
     learningItems.forEach((item) => learningObserver.observe(item));

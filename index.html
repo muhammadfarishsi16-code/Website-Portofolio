@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <title>Dark Portfolio — Template Slicing</title>
+    <title>Dark Portfolio — Portofolio Muhammad Fariz</title>
 
     <!-- Google Font -->
     <link
@@ -283,6 +283,7 @@ section.about {
   justify-content: center;
   gap: 25px;
 }
+
 .contact-icons a {
   width: 56px;
   height: 56px;
@@ -291,31 +292,43 @@ section.about {
   display: flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none; /* Menghilangkan garis bawah link */
   animation: iconFloat 3s infinite;
+  transition: 0.3s; /* Smooth transition untuk hover card */
 }
-.contact-icons a:nth-child(2) {
-  animation-delay: 0.3s;
-}
-.contact-icons a:nth-child(3) {
-  animation-delay: 0.6s;
-}
+
+/* Delay Animasi agar melayang bergantian */
+.contact-icons a:nth-child(2) { animation-delay: 0.3s; }
+.contact-icons a:nth-child(3) { animation-delay: 0.6s; }
+.contact-icons a:nth-child(4) { animation-delay: 0.9s; }
+.contact-icons a:nth-child(5) { animation-delay: 1.2s; }
 
 @keyframes iconFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-    }
-  50% {
-    transform: translateY(-8px);
-    }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
+/* Default state ikon (Putih untuk dark mode) */
 .contact-icons img {
   width: 26px;
   filter: invert(1);
+  transition: 0.4s;
 }
+
+/* Light mode state */
 body.light .contact-icons img {
   filter: invert(0);
+}
+
+/* EFEK HOVER NEON (Tips Tambahan) */
+.contact-icons a:hover {
+  transform: scale(1.1) translateY(-5px); /* Card sedikit membesar & naik */
+  background: rgba(0, 210, 255, 0.1); /* Background card sedikit membiru saat hover */
+}
+
+.contact-icons a:hover img {
+  /* Trik Filter: Mengubah apapun warnanya menjadi Cyan/Light Blue Neon */
+  filter: invert(58%) sepia(90%) saturate(1994%) hue-rotate(158deg) brightness(102%) contrast(106%) drop-shadow(0 0 10px #00d2ff);
 }
 
 footer.site-footer {
@@ -334,13 +347,30 @@ footer.site-footer {
   overflow: hidden;
 }
 
-.bar-fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #00f0ff, #4facfe);
-  box-shadow: 0 0 12px rgba(79,172,254,0.9);
-  border-radius: 10px;
-  transition: width 1.2s ease;
+/* Warna khusus untuk My Skills */
+.skill-tahfidzh {
+    background: linear-gradient(90deg, #FFD700, #FFA500); /* Emas (Mulia) */
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+.skill-arab {
+    background: linear-gradient(90deg, #00FF87, #00A36C); /* Hijau (Islami) */
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.4);
+}
+
+.skill-html {
+    background: linear-gradient(90deg, #F06529, #E34F26); /* Oranye (Warna Asli HTML) */
+    box-shadow: 0 0 15px rgba(240, 101, 41, 0.4);
+}
+
+.skill-css {
+    background: linear-gradient(90deg, #2965f1, #06B6D4); /* Biru (Warna Asli CSS) */
+    box-shadow: 0 0 15px rgba(41, 101, 241, 0.4);
+}
+
+.skill-python {
+    background: linear-gradient(90deg, #3776ab, #ffd43b); /* Biru & Kuning (Khas Python) */
+    box-shadow: 0 0 15px rgba(55, 118, 171, 0.4);
 }
 
 
@@ -395,20 +425,27 @@ footer.site-footer {
 }
 
 /* 🔥 WARNA + GLOW */
-.learning-fill.html {
-  background: linear-gradient(90deg, #ff512f, #f09819);
-  box-shadow: 0 0 12px #f09819;
+
+/* Warna khusus untuk tiap bidang */
+.learning-fill.tahfidzh {
+    background: linear-gradient(90deg, #FFD700, #FF8C00); /* EMAS */
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
 }
 
-.learning-fill.css {
-  background: linear-gradient(90deg, #00c6ff, #0072ff);
-  box-shadow: 0 0 12px #0072ff;
+.learning-fill.diniyyah {
+    background: linear-gradient(90deg, #00FF87, #00A36C); /* HIJAU ISLAMI */
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.4);
 }
 
-.learning-fill.js {
-  background: linear-gradient(90deg, #f7971e, #ffd200);
-  box-shadow: 0 0 12px #ffd200;
+.learning-fill.it-skill {
+    background: linear-gradient(90deg, #00d2ff, #3a7bd5); /* BIRU CYBER */
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
 }
+
+.learning-fill.designer {
+    background: linear-gradient(90deg, #F093FB, #F5576C); /* PINK/VIOLET MODERN */
+    box-shadow: 0 0 15px rgba(240, 147, 251, 0.4);
+} 
 
 /* ------------- My works ------------------ */
 .my-works {
@@ -683,12 +720,12 @@ footer.site-footer {
 
       <!-- PROJECTS (slice per card) -->
       <section id="projects" class="projects container">
-        <h2 class="section-title reveal" data-reveal>Selected Projects</h2>
+        <h2 class="section-title reveal" data-reveal>Selected codes for portfolio projects</h2>
 
         <div class="projects-grid reveal" data-reveal>
           <!-- Card 1 -->
           <article class="project">
-            <h3 class="project-title">CSS 3</h3>
+            <h3 class="project-title">Tentang CSS 3</h3>
             <img class="CSS 3" src="img/CSS 3.png" alt="CSS 3" style="border-radius: 12px;"/>
 
             <div class="card aos-init aos-animate" data-aos="fade-up-left">
@@ -702,21 +739,53 @@ footer.site-footer {
                 keterampilan saya dalam CSS ini cukup baik karena saya telah banyak belajar 
                 di bidang ini selama 5 bulan lamanya bersama Kak Andi (Mentor), Mas Daffa (Asisten mentor) & Mas Hamka (Asisten mentor).
               </p>
-              <p style="text-align: center">
-                  <a
-                    class="button"
-                    href="https://id.wikipedia.org/wiki/Cascading_Style_Sheets"
-                    target="_blank"
-                    style="color: yellow;"
-                    >Read More!</a
-                  >
-                </p>
+              <br/>
+              <a href="https://id.wikipedia.org/wiki/Cascading_Style_Sheets" target="_blank" class="group relative inline-flex items-center justify-center p-[1.5px] rounded-full overflow-hidden transition-all duration-300 hover:scale-105 mt-4 animate-bounce" 
+   style="text-decoration: none; border-radius: 9999px; position: relative; display: inline-flex; align-items: center; justify-content: center; transition: all 0.3s ease; margin-top: 16px; animation: cyberFloat 3s ease-in-out infinite;">
+  
+  <!-- Efek Pendaran Cahaya Neon di Belakang Card (Glow Effect) -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full blur-sm opacity-60 group-hover:opacity-100 group-hover:blur-md transition-all duration-300"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px; filter: blur(4px); opacity: 0.6; transition: all 0.3s ease;"></span>
+  
+  <!-- Bingkai Gradasi Menyala -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px;"></span>
+
+  <!-- Konten Utama Tombol (Bagian Dalam Kaca Gelap) -->
+  <span class="relative flex items-center gap-2 px-5 py-2 rounded-full bg-[#131B2E]/95 border border-white/5 text-gray-200 transition-all duration-300"
+        style="position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 9999px; background-color: rgba(19, 27, 46, 0.95); border: 1px solid rgba(255, 255, 255, 0.05); color: #e5e7eb;">
+    
+    <!-- Teks Menu "View Project" -->
+    <span class="text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-gray-200 to-white group-hover:from-cyan-400 group-hover:to-emerald-400 bg-clip-text group-hover:text-transparent transition-all duration-300"
+          style="font-size: 11px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; transition: all 0.3s ease;">
+      READ MORE!
+    </span>
+
+    <!-- Ikon Panah Diagonal Futuristik Menyala -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" 
+         class="text-cyan-400 drop-shadow-[0_0_4px_rgba(34,211,238,0.5)] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" 
+         style="width: 14px; height: 14px; min-width: 14px; min-height: 14px; color: #22d3ee; filter: drop-shadow(0 0 4px rgba(34,211,238,0.5)); transition: all 0.3s ease;">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </span>
+
+</a>
+
+<!-- Tambahkan kode CSS kecil ini di dalam tag <style> atau file CSS utamamu agar animasinya jalan -->
+<style>
+@keyframes cyberFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+</style>
             </div>
           </article>
 
           <!-- Card 2 -->
           <article class="project">
-            <h3 class="project-title">HTML 5</h3>
+            <h3 class="project-title">Tentang HTML 5</h3>
             <img
               class="HTML 5"
               src="img/html 5 (2).png"
@@ -736,21 +805,54 @@ footer.site-footer {
                 dalam HTML ini juga cukup baik karena saya juga telah belajar ini selama 5 bulan juga dan juga yang mengajarkanku yaitu sama;
                 Kak Andi (Mentor), Kak Daffa (Asisten Mentor) & Kak Hamka (Asisten Mentor).
               </p>
-              <p style="text-align: center">
-                <a
-                  class="button"
-                  href="https://id.wikipedia.org/wiki/HTML"
-                  target="_blank"
-                  style="color: yellow;"
-                  >Read More!</a
-                >
-              </p>
+              <br/>
+              <a href="https://id.wikipedia.org/wiki/HTML" target="_blank" class="group relative inline-flex items-center justify-center p-[1.5px] rounded-full overflow-hidden transition-all duration-300 hover:scale-105 mt-4 animate-bounce" 
+   style="text-decoration: none; border-radius: 9999px; position: relative; display: inline-flex; align-items: center; justify-content: center; transition: all 0.3s ease; margin-top: 16px; animation: cyberFloat 3s ease-in-out infinite;">
+  
+  <!-- Efek Pendaran Cahaya Neon di Belakang Card (Glow Effect) -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full blur-sm opacity-60 group-hover:opacity-100 group-hover:blur-md transition-all duration-300"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px; filter: blur(4px); opacity: 0.6; transition: all 0.3s ease;"></span>
+  
+  <!-- Bingkai Gradasi Menyala -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px;"></span>
+
+  <!-- Konten Utama Tombol (Bagian Dalam Kaca Gelap) -->
+  <span class="relative flex items-center gap-2 px-5 py-2 rounded-full bg-[#131B2E]/95 border border-white/5 text-gray-200 transition-all duration-300"
+        style="position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 9999px; background-color: rgba(19, 27, 46, 0.95); border: 1px solid rgba(255, 255, 255, 0.05); color: #e5e7eb;">
+    
+    <!-- Teks Menu "View Project" -->
+    <span class="text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-gray-200 to-white group-hover:from-cyan-400 group-hover:to-emerald-400 bg-clip-text group-hover:text-transparent transition-all duration-300"
+          style="font-size: 11px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; transition: all 0.3s ease;">
+      READ MORE!
+    </span>
+
+    <!-- Ikon Panah Diagonal Futuristik Menyala -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" 
+         class="text-cyan-400 drop-shadow-[0_0_4px_rgba(34,211,238,0.5)] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" 
+         style="width: 14px; height: 14px; min-width: 14px; min-height: 14px; color: #22d3ee; filter: drop-shadow(0 0 4px rgba(34,211,238,0.5)); transition: all 0.3s ease;">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </span>
+
+</a>
+
+<!-- Tambahkan kode CSS kecil ini di dalam tag <style> atau file CSS utamamu agar animasinya jalan -->
+<style>
+@keyframes cyberFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+</style>
+              
             </div>
           </article>
 
           <!-- Card 3 -->
            <article class="project">
-            <h3 class="project-title">JavaScript</h3>
+            <h3 class="project-title">Tentang JavaScript</h3>
             <img
               class="HTML 5"
               src="img/JavaScript.png"
@@ -768,11 +870,48 @@ footer.site-footer {
                 yaaah... walaupun code-code JavaScriptnya saya ambil dari AI (karena saya belum mempelajarinya) tapi insya allah saya akan faham Beberapa code-code JavaScript itu
                 secara perlahan-lahan dengan cara saya memakainya.
               </p>
+              <br/>
+              <a href="https://id.wikipedia.org/wiki/JavaScript" target="_blank" class="group relative inline-flex items-center justify-center p-[1.5px] rounded-full overflow-hidden transition-all duration-300 hover:scale-105 mt-4 animate-bounce" 
+   style="text-decoration: none; border-radius: 9999px; position: relative; display: inline-flex; align-items: center; justify-content: center; transition: all 0.3s ease; margin-top: 16px; animation: cyberFloat 3s ease-in-out infinite;">
+  
+  <!-- Efek Pendaran Cahaya Neon di Belakang Card (Glow Effect) -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full blur-sm opacity-60 group-hover:opacity-100 group-hover:blur-md transition-all duration-300"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px; filter: blur(4px); opacity: 0.6; transition: all 0.3s ease;"></span>
+  
+  <!-- Bingkai Gradasi Menyala -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px;"></span>
 
-              <p style="text-align: center">
-                <a class="button" href="https://id.wikipedia.org/wiki/JavaScript" target="_blank"
-                style="color: yellow;">Read More!</a>
-              </p>
+  <!-- Konten Utama Tombol (Bagian Dalam Kaca Gelap) -->
+  <span class="relative flex items-center gap-2 px-5 py-2 rounded-full bg-[#131B2E]/95 border border-white/5 text-gray-200 transition-all duration-300"
+        style="position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 9999px; background-color: rgba(19, 27, 46, 0.95); border: 1px solid rgba(255, 255, 255, 0.05); color: #e5e7eb;">
+    
+    <!-- Teks Menu "View Project" -->
+    <span class="text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-gray-200 to-white group-hover:from-cyan-400 group-hover:to-emerald-400 bg-clip-text group-hover:text-transparent transition-all duration-300"
+          style="font-size: 11px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; transition: all 0.3s ease;">
+      READ MORE!
+    </span>
+
+    <!-- Ikon Panah Diagonal Futuristik Menyala -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" 
+         class="text-cyan-400 drop-shadow-[0_0_4px_rgba(34,211,238,0.5)] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" 
+         style="width: 14px; height: 14px; min-width: 14px; min-height: 14px; color: #22d3ee; filter: drop-shadow(0 0 4px rgba(34,211,238,0.5)); transition: all 0.3s ease;">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </span>
+
+</a>
+
+<!-- Tambahkan kode CSS kecil ini di dalam tag <style> atau file CSS utamamu agar animasinya jalan -->
+<style>
+@keyframes cyberFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+</style>
+              
             </div>
           </div>
               <p class="muted">
@@ -785,64 +924,66 @@ footer.site-footer {
 
       <div class="spacer"></div>
         <!-- SKILLS -->
-       <section class="skills-section">
-  <h2 class="skills-title" style="text-align: center;">My Skills</h2>
 
-   <div class="skills-container reveal">
-    <div class="skill-card" data-percent="95">
-      <div class="skill-header">
-        <span style="text-align: center;">Bahasa Arab</span>
-        <span class="percent">0%</span>
-      </div>
-      
-      <div class="bar">
-        <div class="bar-fill html"></div>
-      </div>
-    </div>
-  <br/> <br/>
-  <div class="skills-container reveal">
-    <div class="skill-card" data-percent="90">
-      <div class="skill-header">
-        <span style="text-align: center;">HTML</span>
-        <span class="percent">0%</span>
-      </div>
-      <div class="bar">
-        <div class="bar-fill html"></div>
-      </div>
-    </div>
-    <br/><br/>
-    <div class="skill-card" data-percent="85">
-      <div class="skill-header">
-        <span style="text-align: center;">CSS</span>
-        <span class="percent">0%</span>
-      </div>
-      <div class="bar">
-        <div class="bar-fill css"></div>
-      </div>
-    </div>
-    <br/><br/>
-    <div class="skill-card" data-percent="80">
-      <div class="skill-header">
-        <span style="text-align: center;">Phyton</span>
-        <span class="percent">0%</span>
-      </div>
-      <div class="bar">
-        <div class="bar-fill python"></div>
-      </div>
-    </div>
-    <br/><br/>
-    <div class="skill-card" data-percent="30">
-      <div class="skill-header">
-        <span">JavaScript</span>
-        <span class="percent">0%</span>
-      </div>
-      <div class="bar">
-        <div class="bar-fill js"></div>
-      </div>
-    </div>
+   <section class="skills-section container">
+  <h2 class="section-title reveal" style="text-align: center;">My Skills</h2>
+  <br>
 
+  <div class="skill-card learning-item" data-percent="98">
+    <div class="skill-header">
+      <span>Tahfidzh</span>
+      <span class="learning-percent">0%</span>
+    </div>
+    <div class="bar">
+      <div class="learning-fill skill-tahfidzh"></div>
+    </div>
+  </div>
+  <br>
+
+  <div class="skill-card learning-item" data-percent="95">
+    <div class="skill-header">
+      <span>Bahasa Arab</span>
+      <span class="learning-percent">0%</span>
+    </div>
+    <div class="bar">
+      <div class="learning-fill skill-arab"></div>
+    </div>
+  </div>
+  <br>
+
+  <div class="skill-card learning-item" data-percent="90">
+    <div class="skill-header">
+      <span>HTML</span>
+      <span class="learning-percent">0%</span>
+    </div>
+    <div class="bar">
+      <div class="learning-fill skill-html"></div>
+    </div>
+  </div>
+  <br>
+
+  <div class="skill-card learning-item" data-percent="85">
+    <div class="skill-header">
+      <span>CSS</span>
+      <span class="learning-percent">0%</span>
+    </div>
+    <div class="bar">
+      <div class="learning-fill skill-css"></div>
+    </div>
+  </div>
+  <br>
+
+  <div class="skill-card learning-item" data-percent="80">
+    <div class="skill-header">
+      <span>Python</span>
+      <span class="learning-percent">0%</span>
+    </div>
+    <div class="bar">
+      <div class="learning-fill skill-python"></div>
+    </div>
   </div>
 </section>
+
 
 
 
@@ -891,47 +1032,59 @@ footer.site-footer {
 
   <div class="learning-list">
 
-    <div class="learning-item" data-percent="98">
-      <div class="learning-header">
-        <span>Tahfidzh</span>
-        <span class="learning-percent">0%</span>
-      </div>
-      <div class="learning-bar">
-        <div class="learning-fill html"></div>
-      </div>
+  <div class="learning-item" data-percent="98">
+    <div class="learning-header">
+      <span>Tahfidzh</span>
+      <span class="learning-percent">98%</span>
     </div>
-
-    <div class="learning-item" data-percent="85">
-      <div class="learning-header">
-        <span>Bahasa Arab</span>
-        <span class="learning-percent">0%</span>
-      </div>
-      <div class="learning-bar">
-        <div class="learning-fill html"></div>
-      </div>
+    <div class="learning-bar">
+      <div class="learning-fill tahfidzh" style="width: 0%;"></div>
     </div>
-
-    <div class="learning-item" data-percent="80">
-      <div class="learning-header">
-        <span>IT</span>
-        <span class="learning-percent">0%</span>
-      </div>
-      <div class="learning-bar">
-        <div class="learning-fill css"></div>
-      </div>
-    </div>
-
-    <div class="learning-item" data-percent="60">
-      <div class="learning-header">
-        <span>Designer</span>
-        <span class="learning-percent">0%</span>
-      </div>
-      <div class="learning-bar">
-        <div class="learning-fill js"></div>
-      </div>
-    </div>
-
   </div>
+
+  <div class="learning-item" data-percent="88">
+    <div class="learning-header">
+      <span>Diniyyah</span>
+      <span class="learning-percent">88%</span>
+    </div>
+    <div class="learning-bar">
+      <div class="learning-fill diniyyah" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <div class="learning-item" data-percent="80">
+    <div class="learning-header">
+      <span>IT</span>
+      <span class="learning-percent">80%</span>
+    </div>
+    <div class="learning-bar">
+      <div class="learning-fill it-skill" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <div class="learning-item" data-percent="60">
+    <div class="learning-header">
+      <span>Designer</span>
+      <span class="learning-percent">60%</span>
+    </div>
+    <div class="learning-bar">
+      <div class="learning-fill designer" style="width: 0%;"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="learning-item" data-percent="60">
+    <div class="learning-header">
+      <span>Kitab-kitab Mulazamah</span>
+      <span class="learning-percent">60%</span>
+    </div>
+    <div class="learning-bar">
+      <div class="learning-fill designer" style="width: 0%;"></div>
+    </div>
+  </div>
+
+</div>
 </section>
 
 
@@ -944,11 +1097,50 @@ footer.site-footer {
     <div class="work-card">
       <img src="img/Logo Arabic.jpg" alt="Project 1" style="width: 100%; height: auto; object-fit: cover;">
       <div class="work-info">
-        <h3>Video-Video Bahasa Arab</h3>
-        <p>Di Dalam Project Ini Saya Menaruh Beberapa Video Saya Dengan Berbahasa Arab Yang Mana Video-Video Ini Sudah Saya 
-          Upload Ke Youtube Saya
+        <h3>Video-Video Karya Saya</h3>
+        <p>Di Dalam Project Ini Saya Menaruh Beberapa Video Saya Dengan Berbahasa Arab dan juga Beberapa Video Lainnya yang saya sudah buat sendiri, dan Video-Video Ini Sudah Saya 
+          Upload Ke Youtube Saya "@MuhammadFarshar".
         </p>
-        <a href="video.html" target="_blank">View Project →</a>
+        <a href="video.html" target="_blank" class="group relative inline-flex items-center justify-center p-[1.5px] rounded-full overflow-hidden transition-all duration-300 hover:scale-105 mt-4 animate-bounce" 
+   style="text-decoration: none; border-radius: 9999px; position: relative; display: inline-flex; align-items: center; justify-content: center; transition: all 0.3s ease; margin-top: 16px; animation: cyberFloat 3s ease-in-out infinite;">
+  
+  <!-- Efek Pendaran Cahaya Neon di Belakang Card (Glow Effect) -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full blur-sm opacity-60 group-hover:opacity-100 group-hover:blur-md transition-all duration-300"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px; filter: blur(4px); opacity: 0.6; transition: all 0.3s ease;"></span>
+  
+  <!-- Bingkai Gradasi Menyala -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px;"></span>
+
+  <!-- Konten Utama Tombol (Bagian Dalam Kaca Gelap) -->
+  <span class="relative flex items-center gap-2 px-5 py-2 rounded-full bg-[#131B2E]/95 border border-white/5 text-gray-200 transition-all duration-300"
+        style="position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 9999px; background-color: rgba(19, 27, 46, 0.95); border: 1px solid rgba(255, 255, 255, 0.05); color: #e5e7eb;">
+    
+    <!-- Teks Menu "View Project" -->
+    <span class="text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-gray-200 to-white group-hover:from-cyan-400 group-hover:to-emerald-400 bg-clip-text group-hover:text-transparent transition-all duration-300"
+          style="font-size: 11px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; transition: all 0.3s ease;">
+      View Project
+    </span>
+
+    <!-- Ikon Panah Diagonal Futuristik Menyala -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" 
+         class="text-cyan-400 drop-shadow-[0_0_4px_rgba(34,211,238,0.5)] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" 
+         style="width: 14px; height: 14px; min-width: 14px; min-height: 14px; color: #22d3ee; filter: drop-shadow(0 0 4px rgba(34,211,238,0.5)); transition: all 0.3s ease;">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </span>
+
+</a>
+
+<!-- Tambahkan kode CSS kecil ini di dalam tag <style> atau file CSS utamamu agar animasinya jalan -->
+<style>
+@keyframes cyberFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+</style>
       </div>
     </div>
 
@@ -957,7 +1149,46 @@ footer.site-footer {
       <div class="work-info">
         <h3>Designer</h3>
         <p>Di Dalam Project Ini Ada Gambar2 Yg Aku Buat Sendiri Dan Mendesainnya Dengan Tanganku Sendiri.</p>
-        <a href="desain.html" target="_blank">View Project →</a>
+        <a href="desain.html" target="_blank" class="group relative inline-flex items-center justify-center p-[1.5px] rounded-full overflow-hidden transition-all duration-300 hover:scale-105 mt-4 animate-bounce" 
+   style="text-decoration: none; border-radius: 9999px; position: relative; display: inline-flex; align-items: center; justify-content: center; transition: all 0.3s ease; margin-top: 16px; animation: cyberFloat 3s ease-in-out infinite;">
+  
+  <!-- Efek Pendaran Cahaya Neon di Belakang Card (Glow Effect) -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full blur-sm opacity-60 group-hover:opacity-100 group-hover:blur-md transition-all duration-300"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px; filter: blur(4px); opacity: 0.6; transition: all 0.3s ease;"></span>
+  
+  <!-- Bingkai Gradasi Menyala -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px;"></span>
+
+  <!-- Konten Utama Tombol (Bagian Dalam Kaca Gelap) -->
+  <span class="relative flex items-center gap-2 px-5 py-2 rounded-full bg-[#131B2E]/95 border border-white/5 text-gray-200 transition-all duration-300"
+        style="position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 9999px; background-color: rgba(19, 27, 46, 0.95); border: 1px solid rgba(255, 255, 255, 0.05); color: #e5e7eb;">
+    
+    <!-- Teks Menu "View Project" -->
+    <span class="text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-gray-200 to-white group-hover:from-cyan-400 group-hover:to-emerald-400 bg-clip-text group-hover:text-transparent transition-all duration-300"
+          style="font-size: 11px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; transition: all 0.3s ease;">
+      View Project
+    </span>
+
+    <!-- Ikon Panah Diagonal Futuristik Menyala -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" 
+         class="text-cyan-400 drop-shadow-[0_0_4px_rgba(34,211,238,0.5)] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" 
+         style="width: 14px; height: 14px; min-width: 14px; min-height: 14px; color: #22d3ee; filter: drop-shadow(0 0 4px rgba(34,211,238,0.5)); transition: all 0.3s ease;">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </span>
+
+</a>
+
+<!-- Tambahkan kode CSS kecil ini di dalam tag <style> atau file CSS utamamu agar animasinya jalan -->
+<style>
+@keyframes cyberFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+</style>
       </div>
     </div>
 
@@ -966,10 +1197,51 @@ footer.site-footer {
       <div class="work-info">
         <h3>IT WEB PROJECTS</h3>
         <p>Di Dalam Project Ini Saya telah Mengembangkan Beberapa Web Yang Menurut Saya Tuuuh... Web-Web Itu Sangat Bagus.</p>
-        <a href="IT.html" target="_blank">View Project →</a>
+        <a href="IT.html" target="_blank" class="group relative inline-flex items-center justify-center p-[1.5px] rounded-full overflow-hidden transition-all duration-300 hover:scale-105 mt-4 animate-bounce" 
+   style="text-decoration: none; border-radius: 9999px; position: relative; display: inline-flex; align-items: center; justify-content: center; transition: all 0.3s ease; margin-top: 16px; animation: cyberFloat 3s ease-in-out infinite;">
+  
+  <!-- Efek Pendaran Cahaya Neon di Belakang Card (Glow Effect) -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full blur-sm opacity-60 group-hover:opacity-100 group-hover:blur-md transition-all duration-300"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px; filter: blur(4px); opacity: 0.6; transition: all 0.3s ease;"></span>
+  
+  <!-- Bingkai Gradasi Menyala -->
+  <span class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 rounded-full"
+        style="position: absolute; inset: 0; background: linear-gradient(to right, #3b82f6, #22d3ee, #34d399); border-radius: 9999px;"></span>
+
+  <!-- Konten Utama Tombol (Bagian Dalam Kaca Gelap) -->
+  <span class="relative flex items-center gap-2 px-5 py-2 rounded-full bg-[#131B2E]/95 border border-white/5 text-gray-200 transition-all duration-300"
+        style="position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 9999px; background-color: rgba(19, 27, 46, 0.95); border: 1px solid rgba(255, 255, 255, 0.05); color: #e5e7eb;">
+    
+    <!-- Teks Menu "View Project" -->
+    <span class="text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-gray-200 to-white group-hover:from-cyan-400 group-hover:to-emerald-400 bg-clip-text group-hover:text-transparent transition-all duration-300"
+          style="font-size: 11px; font-weight: 700; font-family: system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; transition: all 0.3s ease;">
+      View Project
+    </span>
+
+    <!-- Ikon Panah Diagonal Futuristik Menyala -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" 
+         class="text-cyan-400 drop-shadow-[0_0_4px_rgba(34,211,238,0.5)] group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" 
+         style="width: 14px; height: 14px; min-width: 14px; min-height: 14px; color: #22d3ee; filter: drop-shadow(0 0 4px rgba(34,211,238,0.5)); transition: all 0.3s ease;">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </span>
+
+</a>
+
+<!-- Tambahkan kode CSS kecil ini di dalam tag <style> atau file CSS utamamu agar animasinya jalan -->
+<style>
+@keyframes cyberFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+</style>
+  
       </div>
     </div>
   </div>
+
 </section>
 
 <!-- My School -->
@@ -982,6 +1254,8 @@ footer.site-footer {
       <h3> SMA IT HSI (High School Islamic) Boarding School</h3>
       <img src="img/logo hsi.png" alt="logo hsi" style="width: 15%; border-radius: 70px;">
       <br/>
+      <h4>Purworejo, Jawa Tengah, Indonesia</h4>
+      <br/>
       <p>
         Berfokus Pada ilmu Teknologi Pemrograman (Phyton & JavaScript) Dan juga Ada Pula Pelajaran-Pelajaran Seperti Dinniyyah (Bahasa Arab,Aqidah,DLL), Ilmu-Ilmu Umum 
         (Bahasa Inggris,Matematika,Bahasa Indonesia,DLL) Dan Juga Tahfidzh.
@@ -991,7 +1265,10 @@ footer.site-footer {
     <div class="school-card">
       <span class="year">2024</span>
       <h3>Ma'had Husnul Khatimah</h3>
+      
       <img src="img/logo ma'had HK.jpg" alt="logo HK" style="width: 15%; border-radius: 70px;">
+      <br/>
+      <h4>Bekasi, Jawa Barat, Indonesia</h4>
       <br/>
       <p>
         Di Ma'had Ini Kami Berfokus Pada Tahfidzh Saja Tidak Ada Tambahan Pelajaran-Pelajaran Yang Lain Seperti Ilmu-Ilmu
@@ -1004,6 +1281,8 @@ footer.site-footer {
       <h3>Islamic Center Wadi Mubarok</h3>
       <img src="img/logo wm.jpg" alt="logo wm" style="width: 15%; border-radius: 70px;">
       <br/>
+      <h4>Bogor, Jawa Barat, Indonesia</h4>
+      <br/>
       <p>
         Berfokus Pada Ilmu-Ilmu Dinniyyah (Bahasa Arab,Fiqih,Aqidah,DLL) Dan Juga Tahfidzh.
         <br/>
@@ -1015,14 +1294,18 @@ footer.site-footer {
       <h3>Ma'had Imam Asy-Syatiby</h3>
       <img src="img/Logo Ma'had Imam Asy-syatibiy.jpg" alt="logo imam sytibiy" style="width: 15%; border-radius: 70px;">
       <br/>
+      <h4>Bogor, Jawa Barat, Indonesia</h4>
+      <br/>
       <p>
         Berfokus Pada Ilmu-Ilmu Dinniyyah (Bahasa Arab,Fiqih,Aqidah,DLL),Tahfidzh dan Juga Beberapa Ilmu Pengetahuan Yang Lain.
       </p>
     </div>
     <div class="school-card">
       <span class="year">2014 – 2019</span>
-      <h3>SDIT Istqlal</h3>
+      <h3>SDIT Istiqlal</h3>
       <img src="img/Logo istiqlal.png" alt="logo sekolah istiqlal" style="width: 15%; border-radius: 70px;">
+      <br/>
+      <h4>Bekasi, Jawa Barat, Indonesia</h4>
       <br/>
       <p>
         Berfokus Pada Ilmu-Ilmu Dinniyyah (Bahasa Arab,Fiqih,Aqidah,Dll),Tahfidzh dan Juga Beberapa Ilmu-Ilmu Umum Lainnya (Matematika,Bahasa Inggris,IPA,IPS,DLL).
@@ -1036,26 +1319,30 @@ footer.site-footer {
       <!-- CONTACT (sliceable form) -->
 
       <section>
-      <h2 style="text-align: center;">My Contact</h2>
-      <br/>
-      <div class="contact-icons">
-        <a href="https://instagram.com/Bariezan_1609" target="_blank">
-          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" />
-        </a>
-        
-        <a href="https://github.com/muhammadfarishsi16-code" target="_blank">
-          <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" />
-        </a>
-        
-        <a href="mailto:muhammadfarishsi16@gmail.com">
-          <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" />
-        </a>
-        
-        <a href="https://youtube.com/@MuhammadFarshar" target="_blank">
-          <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" />
-        </a>
-      </div>
-    </section>
+  <h2 style="text-align: center;">My Contact</h2>
+  <br/>
+  <div class="contact-icons">
+    <a href="https://instagram.com/Bariezan_1609" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" class="contact-icon" />
+    </a>
+    
+    <a href="https://github.com/muhammadfarishsi16-code" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" class="contact-icon" />
+    </a>
+    
+    <a href="mailto:muhammadfarishsi16@gmail.com">
+      <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" class="contact-icon" />
+    </a>
+    
+    <a href="https://youtube.com/@MuhammadFarshar" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="contact-icon" />
+    </a>
+
+    <a href="https://wa.me/628xxxxxxxxxx" target="_blank">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="contact-icon" />
+</a>
+  </div>
+</section>
     <br/>
               <button type="button" class="btn-cta" style="width: 140px; display: block; margin: 0 auto; text-align: center;">
                 Try Contacting Me With Those Contacts
